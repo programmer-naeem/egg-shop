@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [template/layered-clean-architecture]
+  workflow_dispatch:
+
+# A newer push to the same PR or branch makes the older run pointless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # WHY: pinned so CI matches the SDK the template is developed on.
+  # Bump it in the same PR that moves the project to a new Flutter.
+  FLUTTER_VERSION: 3.47.9
+
+jobs:
+  checks:
+    name: Format, analyze, test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # WHY: one script holds the checks, so a contributor runs exactly
+      # what CI runs: format, code generation, analyze and tests.
+      - name: Format, generate, analyze, test
+        run: dart run tool/check.dart
