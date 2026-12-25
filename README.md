@@ -20,7 +20,7 @@ It works without internet. Everything is stored on the phone in SQLite, and copi
 
 ## Run it
 
-You need [Flutter](https://docs.flutter.dev/get-started/install) 3.47 or newer.
+You need [Flutter](https://docs.flutter.dev/get-started/install) 3.47 or newer. CI uses 3.47.9; the tests also pass on 3.50.4, where `tool/check.dart` stops at notices about Flutter's planned move of `material.dart`.
 
 ```bash
 flutter pub get
