@@ -1,7 +1,7 @@
 # Contributing
 
 1. Read [AGENTS.md](AGENTS.md) and [CONTEXT.md](CONTEXT.md). They are short, and hold for people and coding agents alike.
-2. Branch from `main`.
+2. Branch from the default branch, `template/layered-clean-architecture`.
 3. Write the test first, then the change. Update the page in `docs/` it affects.
 4. Run the checks CI runs:
 

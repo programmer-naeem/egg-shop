@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main, 'claude/**']
+    branches: [template/layered-clean-architecture, 'claude/**']
   workflow_dispatch:
 
 # A newer push to the same PR or branch makes the older run pointless.

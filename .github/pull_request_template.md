@@ -31,7 +31,7 @@ Closes #<!-- required, unless it's a small fix like a typo -->
 ## Checklist
 
 - [ ] I read CONTRIBUTING.md and searched for an existing PR for this change
-- [ ] Branched from `main`
+- [ ] Branched from the default branch
 - [ ] `dart run tool/check.dart` passes
 - [ ] No `flutter_guardian` rule silenced (if one seems wrong, explained below)
 - [ ] Tests added or updated for behaviour changes, or explained below why none are needed
