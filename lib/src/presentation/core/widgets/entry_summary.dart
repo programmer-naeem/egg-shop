@@ -8,6 +8,7 @@ import '../formatting/value_formatter.dart';
 import '../party_type/party_type_ui.dart';
 import '../theme/theme.dart';
 import 'egg_picture.dart';
+import 'row_end.dart';
 import 'text/typography.dart';
 
 /// What one ledger entry was, for a row in a list: its picture, a [title],
@@ -61,19 +62,22 @@ class EntrySummary extends StatelessWidget {
           ),
         ),
         Gap(space.s8),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            if (entry is TradeEntity)
-              BodyStrongText(context.format.money(entry.billed)),
-            if (entry is PaymentEntity)
-              BodyStrongText(paid, color: context.color.status.success)
-            else if (entry.paid.isPositive)
-              CaptionText(
-                context.locale.labelledAmount(paidLabel, paid),
-                color: context.color.status.success,
-              ),
-          ],
+        RowEnd(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              if (entry is TradeEntity)
+                BodyStrongText(context.format.money(entry.billed)),
+              if (entry is PaymentEntity)
+                BodyStrongText(paid, color: context.color.status.success)
+              else if (entry.paid.isPositive)
+                CaptionText(
+                  context.locale.labelledAmount(paidLabel, paid),
+                  textAlign: TextAlign.end,
+                  color: context.color.status.success,
+                ),
+            ],
+          ),
         ),
       ],
     );

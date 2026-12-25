@@ -296,11 +296,9 @@ class _TotalPrice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SurfaceCard(
-      child: Row(
-        children: [
-          Expanded(child: BodyText(context.locale.totalPrice)),
-          HeadingLevel2Text(context.format.money(total)),
-        ],
+      child: AmountLine(
+        label: BodyText(context.locale.totalPrice),
+        amount: HeadingLevel2Text(context.format.money(total)),
       ),
     );
   }

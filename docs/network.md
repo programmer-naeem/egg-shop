@@ -1,5 +1,7 @@
 # Network layer
 
+> **Not used yet.** This is the template's client for the app's own server, kept with its tests for the day there is one ([data_and_backup.md](data_and_backup.md#adding-a-server-later)). Its endpoints and examples point at the template's demo server. Google Drive has a client of its own in `data/services/network/drive/`.
+
 How the template talks to a server: Retrofit call sites, a dio interceptor pipeline that handles auth invisibly, and a set of providers you override instead of editing transport code.
 
 ## The one rule at call sites

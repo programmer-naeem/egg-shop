@@ -13,6 +13,7 @@ import '../../../core/message/party_message.dart';
 import '../../../core/party_type/party_type_ui.dart';
 import '../../../core/router/party_navigation.dart';
 import '../../../core/theme/theme.dart';
+import '../../../core/widgets/amount_line.dart';
 import '../../../core/widgets/confirm_dialog.dart';
 import '../../../core/widgets/content_width.dart';
 import '../../../core/widgets/empty_view.dart';

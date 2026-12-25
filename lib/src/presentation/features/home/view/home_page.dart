@@ -20,6 +20,7 @@ import '../../../core/widgets/egg_picture.dart';
 import '../../../core/widgets/empty_view.dart';
 import '../../../core/widgets/entry_summary.dart';
 import '../../../core/widgets/failure_view.dart';
+import '../../../core/widgets/row_end.dart';
 import '../../../core/widgets/surface_card.dart';
 import '../../../core/widgets/text/typography.dart';
 import '../../../core/widgets/tone_button.dart';

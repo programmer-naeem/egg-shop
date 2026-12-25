@@ -31,7 +31,15 @@ final class ValueFormatter {
 
   String date(DateTime date) => digits(_date.format(date));
   String shortDate(DateTime date) => digits(_shortDate.format(date));
-  String dateTime(DateTime time) => digits(_dateTime.format(time));
+
+  /// WHY the replacing: `intl` has no Bangla for AM and PM.
+  String dateTime(DateTime time) {
+    final text = digits(_dateTime.format(time));
+
+    return languageCode == 'bn'
+        ? text.replaceFirst('AM', 'এএম').replaceFirst('PM', 'পিএম')
+        : text;
+  }
 
   String _amount(Money amount) {
     final paisa = amount.abs.paisa;

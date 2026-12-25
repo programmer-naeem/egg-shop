@@ -53,11 +53,24 @@ class _PartyChoice extends StatelessWidget {
   Widget build(BuildContext context) {
     final party = account.party;
 
-    return ListTile(
-      leading: Icon(party.type.icon, color: party.type.tone(context).strong),
-      title: BodyStrongText(party.name),
-      trailing: BodySmallText.muted(context.format.money(account.due)),
+    final space = context.dimensions.space;
+
+    return InkWell(
       onTap: () => Navigator.of(context).pop(party.id),
+      child: Padding(
+        padding: EdgeInsets.all(space.s16),
+        child: Row(
+          children: [
+            Icon(party.type.icon, color: party.type.tone(context).strong),
+            Gap(space.s16),
+            Expanded(child: BodyStrongText(party.name)),
+            Gap(space.s8),
+            RowEnd(
+              child: BodySmallText.muted(context.format.money(account.due)),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import '../../core/extensions/digits.dart';
+import '../../core/extensions/search_text.dart';
 import 'money.dart';
 
 /// Who the shop trades with. Eggs go out to a [dukan], which then owes the
@@ -31,13 +32,13 @@ final class PartyEntity {
 
   /// Whether [query] is part of the name, the phone number or the note.
   bool matches(String query) {
-    final needle = query.trim().toAsciiDigits().toLowerCase();
+    final needle = query.toSearchText();
 
     return [
       name,
       phone,
       note,
-    ].any((text) => text.toAsciiDigits().toLowerCase().contains(needle));
+    ].any((text) => text.toSearchText().contains(needle));
   }
 
   /// The number in the form WhatsApp links need, or null without one.

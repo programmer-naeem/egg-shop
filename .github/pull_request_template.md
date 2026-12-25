@@ -18,7 +18,7 @@ Closes #<!-- required, unless it's a small fix like a typo -->
 - [ ] Refactor, no behaviour change
 - [ ] Docs
 - [ ] Build, CI or dependencies
-- [ ] **Breaking:** changes a convention, layer boundary or public API that apps built from the template rely on (explain below)
+- [ ] **Breaking:** changes a table, the backup file or a layer boundary (explain below)
 
 ## How it was tested
 
@@ -30,8 +30,8 @@ Closes #<!-- required, unless it's a small fix like a typo -->
 
 ## Checklist
 
-- [ ] I read [CONTRIBUTING.md](https://github.com/momshaddinury/flutter_template/blob/template/layered-clean-architecture/CONTRIBUTING.md) and searched for an existing PR for this change
-- [ ] Branched from `template/layered-clean-architecture` and rebased on it (no merge commits)
+- [ ] I read CONTRIBUTING.md and searched for an existing PR for this change
+- [ ] Branched from `main`
 - [ ] `dart run tool/check.dart` passes
 - [ ] No `flutter_guardian` rule silenced (if one seems wrong, explained below)
 - [ ] Tests added or updated for behaviour changes, or explained below why none are needed

@@ -70,11 +70,9 @@ class _OpeningDueCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SurfaceCard(
-      child: Row(
-        children: [
-          Expanded(child: BodyText(context.locale.openingDue)),
-          BodyStrongText(context.format.money(ledger.party.openingDue)),
-        ],
+      child: AmountLine(
+        label: BodyText(context.locale.openingDue),
+        amount: BodyStrongText(context.format.money(ledger.party.openingDue)),
       ),
     );
   }

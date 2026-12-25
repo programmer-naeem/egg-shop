@@ -83,7 +83,12 @@ class _TradeLine extends StatelessWidget {
             ),
           ),
           Gap(space.s8),
-          BodyStrongText(context.format.money(trade.billed)),
+          RowEnd(
+            child: BodyStrongText(
+              context.format.money(trade.billed),
+              textAlign: TextAlign.end,
+            ),
+          ),
         ],
       ),
     );
@@ -116,11 +121,9 @@ class _StatementLine extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: context.dimensions.space.s4),
-      child: Row(
-        children: [
-          Expanded(child: BodyText(label)),
-          BodyStrongText(value, color: color),
-        ],
+      child: AmountLine(
+        label: BodyText(label),
+        amount: BodyStrongText(value, color: color),
       ),
     );
   }
@@ -137,16 +140,14 @@ class _CurrentDue extends StatelessWidget {
         ? context.locale.advance
         : context.locale.dueNow;
 
-    return Row(
-      children: [
-        Expanded(child: HeadingLevel2Text(label)),
-        AmountText(
-          context.format.money(due),
-          color: due.isPositive
-              ? context.color.status.danger
-              : context.color.status.success,
-        ),
-      ],
+    return AmountLine(
+      label: HeadingLevel2Text(label),
+      amount: AmountText(
+        context.format.money(due),
+        color: due.isPositive
+            ? context.color.status.danger
+            : context.color.status.success,
+      ),
     );
   }
 }

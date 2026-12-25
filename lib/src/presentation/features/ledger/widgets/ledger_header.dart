@@ -43,7 +43,10 @@ class _LedgerHeader extends ConsumerWidget {
           ],
           if (party.hasPhone) ...[
             Gap(space.s8),
-            _PartyDetail(icon: Icons.phone_outlined, text: party.phone),
+            _PartyDetail(
+              icon: Icons.phone_outlined,
+              text: context.format.digits(party.phone),
+            ),
           ],
           Gap(space.s16),
           Row(

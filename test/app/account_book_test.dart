@@ -14,8 +14,14 @@ import '../support/test_books.dart';
 void main() {
   late FakeContactService contact;
 
-  Future<void> openApp(WidgetTester tester) async {
-    tester.view.physicalSize = const Size(360, 740) * 3;
+  Future<void> openApp(
+    WidgetTester tester, {
+    Size screen = const Size(360, 740),
+    double textScale = 1,
+  }) async {
+    tester.platformDispatcher.textScaleFactorTestValue = textScale;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    tester.view.physicalSize = screen * 3;
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({});
@@ -47,6 +53,11 @@ void main() {
   );
 
   Future<void> tapOn(WidgetTester tester, Finder finder) async {
+    // A list does not build what is far below the screen.
+    if (finder.evaluate().isEmpty) {
+      final list = find.byType(Scrollable).hitTestable().last;
+      await tester.scrollUntilVisible(finder, 200, scrollable: list);
+    }
     await tester.ensureVisible(finder);
     await tester.pumpAndSettle();
     await tester.tap(finder);
@@ -116,5 +127,26 @@ void main() {
 
     expect(find.text('কয়টি ডিম লিখুন'), findsOneWidget);
     expect(find.text('এটি লিখতে হবে'), findsOneWidget);
+  });
+
+  testWidgets('every page fits a small phone set to large text', (
+    tester,
+  ) async {
+    // An overflow on any page fails the test by itself.
+    await openApp(tester, screen: const Size(320, 568), textScale: 1.5);
+    await addDukan(tester);
+    await tapOn(tester, find.text('ডিম বিক্রি'));
+    await tester.enterText(field('কয়টি ডিম?'), '1234567');
+    await tester.enterText(field('একটির দাম'), '99.99');
+    await tapOn(tester, find.text('সেভ করুন'));
+    await tapOn(tester, find.text('ঠিক আছে'));
+    await tapOn(tester, find.text('টাকা নিন'));
+    await tapOn(tester, find.byType(BackButton));
+    await tapOn(tester, find.byType(BackButton));
+    await tapOn(tester, find.text('সেটিংস'));
+    await tapOn(tester, find.text('হোম'));
+    await tapOn(tester, find.text('টাকা নিন'));
+
+    expect(find.text('কোন দোকান?'), findsOneWidget);
   });
 }

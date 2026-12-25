@@ -37,6 +37,10 @@ void main() {
     test('writes days in Bangla', () {
       expect(bangla.date(DateTime(2026, 12, 25)), '২৫ ডিসেম্বর ২০২৬');
       expect(english.date(DateTime(2026, 12, 25)), '25 December 2026');
+      expect(
+        bangla.dateTime(DateTime(2026, 12, 25, 19, 5)),
+        '২৫ ডিসে, ৭:০৫ পিএম',
+      );
     });
   });
 

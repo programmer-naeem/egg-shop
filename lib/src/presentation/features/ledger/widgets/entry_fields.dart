@@ -21,12 +21,14 @@ class _PartyHeading extends StatelessWidget {
           Gap(context.dimensions.space.s12),
           Expanded(child: BodyStrongText(ledger.party.name)),
           Gap(context.dimensions.space.s8),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              CaptionText(type.dueLabel(context.locale, due)),
-              BodyStrongText(context.format.money(due)),
-            ],
+          RowEnd(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                CaptionText(type.dueLabel(context.locale, due)),
+                BodyStrongText(context.format.money(due)),
+              ],
+            ),
           ),
         ],
       ),
@@ -152,22 +154,18 @@ class _DuePreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: BodyText(
-            due.isNegative
-                ? context.locale.advanceWillBe
-                : context.locale.dueWillBe,
-          ),
-        ),
-        HeadingLevel2Text(
-          context.format.money(due),
-          color: due.isPositive
-              ? context.color.status.danger
-              : context.color.status.success,
-        ),
-      ],
+    return AmountLine(
+      label: BodyText(
+        due.isNegative
+            ? context.locale.advanceWillBe
+            : context.locale.dueWillBe,
+      ),
+      amount: HeadingLevel2Text(
+        context.format.money(due),
+        color: due.isPositive
+            ? context.color.status.danger
+            : context.color.status.success,
+      ),
     );
   }
 }

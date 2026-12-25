@@ -156,7 +156,7 @@
     "amountZero": "Write more than zero",
     "eggCountInvalid": "Write how many eggs",
     "phoneInvalid": "This is not a phone number",
-    "backupReminder": "No backup for a while. Tap here to keep your accounts safe.",
+    "backupReminder": "Your new entries have no backup. Tap here to keep them safe.",
     "driveTitle": "Google Drive backup",
     "driveExplanation": "Turn it on once. After that your accounts go to Drive by themselves when there is internet.",
     "driveUnsupported": "Google Drive works on Android phones only. Use the backup file below here.",

@@ -43,4 +43,20 @@ void main() {
     }
     expect(party.matches('করিম'), isFalse);
   });
+
+  test('is found whichever way the keyboard writes য়', () {
+    const oneCharacter = 'মা\u09DFের দো\u09DFা';
+    const letterAndDot = 'মা\u09AF\u09BCের দো\u09AF\u09BCা';
+    const party = PartyEntity(
+      id: '1',
+      type: PartyType.dukan,
+      name: oneCharacter,
+      phone: '',
+      note: '',
+      openingDue: Money.zero,
+    );
+
+    expect(party.matches(letterAndDot), isTrue);
+    expect(party.matches(oneCharacter), isTrue);
+  });
 }

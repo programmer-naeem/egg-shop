@@ -48,7 +48,11 @@ class _DueTotalCard extends ConsumerWidget {
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: AlignmentDirectional.centerStart,
-            child: AmountText(context.format.money(total), color: tone.strong),
+            child: HeadingLevel1Text(
+              context.format.money(total),
+              maxLines: 1,
+              color: tone.strong,
+            ),
           ),
         ],
       ),

@@ -1,6 +1,5 @@
-import 'dart:typed_data';
-
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:share_plus/share_plus.dart';
 
 /// Moves a file between the app and the rest of the phone.
@@ -28,7 +27,8 @@ class DeviceBackupFileService implements BackupFileService {
       mimeType: _mimeType,
     );
 
-    return uri != null;
+    // WHY: a browser downloads the file and never says where it went.
+    return kIsWeb || uri != null;
   }
 
   @override

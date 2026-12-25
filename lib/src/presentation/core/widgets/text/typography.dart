@@ -36,7 +36,11 @@ class HeadingLevel1Text extends _Typography {
     super.softWrap,
     super.textDirection,
     super.semanticsLabel,
+    this.color,
   });
+
+  /// Overrides the usual colour, for text on a tone or with a meaning.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +53,7 @@ class HeadingLevel1Text extends _Typography {
       textDirection: textDirection,
       semanticsLabel: semanticsLabel,
       style: context.textStyle.heading.level1.copyWith(
-        color: context.color.text.defaultValue,
+        color: color ?? context.color.text.defaultValue,
       ),
     );
   }

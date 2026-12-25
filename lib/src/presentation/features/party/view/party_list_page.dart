@@ -9,6 +9,7 @@ import '../../../core/formatting/value_formatter.dart';
 import '../../../core/party_type/party_type_ui.dart';
 import '../../../core/router/party_navigation.dart';
 import '../../../core/theme/theme.dart';
+import '../../../core/widgets/amount_line.dart';
 import '../../../core/widgets/content_width.dart';
 import '../../../core/widgets/empty_view.dart';
 import '../../../core/widgets/failure_view.dart';
@@ -96,15 +97,14 @@ class _PartyAccounts extends StatelessWidget {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: space.s16),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
-                children: [
-                  Expanded(child: BodyText(type.totalDueLabel(context.locale))),
-                  HeadingLevel2Text(
-                    context.format.money(accounts.totalDue),
-                    color: type.tone(context).strong,
-                  ),
-                ],
+              AmountLine(
+                label: BodyText(type.totalDueLabel(context.locale)),
+                amount: HeadingLevel2Text(
+                  context.format.money(accounts.totalDue),
+                  color: type.tone(context).strong,
+                ),
               ),
               Gap(space.s12),
               TextField(
