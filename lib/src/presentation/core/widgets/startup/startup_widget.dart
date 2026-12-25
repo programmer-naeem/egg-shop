@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/di/dependency_injection.dart';
 import '../../application_state/startup_provider/startup_provider.dart';
 import '../failure_view.dart';
 
@@ -19,7 +20,13 @@ class StartupWidget extends ConsumerWidget {
       error: (error, stackTrace) => Scaffold(
         body: FailureView(
           error: error,
-          onRetry: () => ref.invalidate(startupProvider),
+          onRetry: () {
+            // WHY both: startup waits on the preferences, and a failed
+            // read of them would be handed out again.
+            ref
+              ..invalidate(sharedPreferencesProvider)
+              ..invalidate(startupProvider);
+          },
         ),
       ),
       data: (_) => loaded,

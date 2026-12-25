@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:flutter_template/src/data/services/network/config/server_error_parser.dart';
+import 'package:egg_shop/src/data/services/network/config/server_error_parser.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Response<dynamic> _response(Object? data) => Response<dynamic>(

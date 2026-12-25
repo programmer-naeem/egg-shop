@@ -1,32 +1,26 @@
 part of '../router.dart';
 
-StatefulShellRoute _shellRoutes(Ref ref) {
+StatefulShellRoute _shellRoutes() {
   return StatefulShellRoute.indexedStack(
     builder: (context, state, navigationShell) {
       return NavigationShell(statefulNavigationShell: navigationShell);
     },
     branches: [
-      StatefulShellBranch(
-        routes: [
-          GoRoute(
-            path: Routes.home.path,
-            name: Routes.home.name,
-            pageBuilder: (context, state) {
-              return const MaterialPage(child: HomePage());
-            },
-          ),
-        ],
-      ),
-      StatefulShellBranch(
-        routes: [
-          GoRoute(
-            path: Routes.profile.path,
-            name: Routes.profile.name,
-            pageBuilder: (context, state) {
-              return const MaterialPage(child: ProfilePage());
-            },
-          ),
-        ],
+      _tab(Routes.home, const HomePage()),
+      _tab(Routes.dukans, const PartyListPage(type: PartyType.dukan)),
+      _tab(Routes.farms, const PartyListPage(type: PartyType.farm)),
+      _tab(Routes.settings, const SettingsPage()),
+    ],
+  );
+}
+
+StatefulShellBranch _tab(Routes route, Widget page) {
+  return StatefulShellBranch(
+    routes: [
+      GoRoute(
+        path: route.path,
+        name: route.name,
+        pageBuilder: (context, state) => MaterialPage(child: page),
       ),
     ],
   );

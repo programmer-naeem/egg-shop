@@ -182,7 +182,8 @@ final class TextStyleAction {
       fontFamily: _TextStylePrimitive.family,
       fontSize: _TextStylePrimitive.s16,
       fontWeight: _TextStylePrimitive.semiBold,
-      height: 1,
+      // WHY: Bangla vowel signs sit above and below the line.
+      height: 1.3,
       letterSpacing: 0,
     );
   }

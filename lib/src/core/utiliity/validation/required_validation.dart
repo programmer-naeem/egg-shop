@@ -10,7 +10,7 @@ class RequiredValidation<T> extends Validation<T> {
       return context.locale.isRequired;
     }
 
-    if (value is String && (value as String).isEmpty) {
+    if (value is String && (value as String).trim().isEmpty) {
       return context.locale.isRequired;
     }
 

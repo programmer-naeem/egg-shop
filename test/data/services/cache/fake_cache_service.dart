@@ -1,4 +1,4 @@
-import 'package:flutter_template/src/data/services/cache/cache_service.dart';
+import 'package:egg_shop/src/data/services/cache/cache_service.dart';
 
 /// In-memory [CacheService]. Set [saveThrows] to make every save fail.
 class FakeCacheService implements CacheService {

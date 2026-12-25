@@ -82,7 +82,7 @@ final class DimensionSize {
   final double touch = _DimensionPrimitive.v44;
 
   /// The height of a button or a field control.
-  final double control = _DimensionPrimitive.v48;
+  final double control = _DimensionPrimitive.v56;
 }
 
 /// Drop shadows, each bundling offset, blur, spread and ink.
@@ -145,19 +145,17 @@ final class DimensionLayout {
   final double none = _DimensionPrimitive.v0;
   final double hairline = _DimensionPrimitive.v1;
 
-  /// A list bullet.
-  final double bullet = _DimensionPrimitive.v6;
+  /// An app bar with a title over a second line.
+  final double appBarTall = _DimensionPrimitive.v80;
 
-  /// A page indicator dot.
-  final double dot = _DimensionPrimitive.v8;
+  /// The brand mark on the splash screen.
+  final double logo = _DimensionPrimitive.v100;
 
-  /// A one-time-passcode entry row.
-  final double field = _DimensionPrimitive.v66;
+  /// The widest a column of content grows on a tablet or a computer.
+  final double contentMaxWidth = _DimensionPrimitive.v560;
 
-  /// The brand mark at its two sizes: inline on a form, and as the hero of
-  /// a splash or onboarding screen.
-  final double logoSmall = _DimensionPrimitive.v100;
-  final double logo = _DimensionPrimitive.v200;
+  /// Room under a list for the button that floats over it.
+  final double floatingButtonClearance = _DimensionPrimitive.v80;
 }
 
 /// Widths to switch layout at.

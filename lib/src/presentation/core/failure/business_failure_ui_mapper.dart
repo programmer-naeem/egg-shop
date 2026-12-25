@@ -15,6 +15,11 @@ import 'failure_ui_model.dart';
 /// generic localized copy — it is more specific, even if it arrives in
 /// the server's language.
 abstract final class BusinessFailureUIMapper {
+  /// For an error whose type is not known, as `AsyncError` holds it.
+  static FailureUIModel mapError(Object error, AppLocalizations l10n) {
+    return error is BusinessFailure ? map(error, l10n) : unexpected(l10n);
+  }
+
   static FailureUIModel map(BusinessFailure failure, AppLocalizations l10n) {
     return switch (failure) {
       Unauthenticated() => FailureUIModel(
@@ -46,8 +51,10 @@ abstract final class BusinessFailureUIMapper {
         message: failure.message ?? l10n.failureCancelled,
         action: .none,
       ),
+      // WHY: this message is an exception's own text, not a server's. It is
+      // in the log; the user gets words they can read.
       Unexpected() => FailureUIModel(
-        message: failure.message ?? l10n.failureUnexpected,
+        message: l10n.failureUnexpected,
         action: .retry,
       ),
       Defect() => FailureUIModel(
