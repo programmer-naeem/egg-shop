@@ -22,6 +22,7 @@ class $ThemeData with ThemeExtensions {
   ThemeData call() {
     return ThemeData(
       brightness: color.brightness,
+      fontFamily: textStyle.body.regular.fontFamily,
       extensions: <ThemeExtension<dynamic>>[color, textStyle, dimensions],
       colorScheme: ColorScheme(
         brightness: color.brightness,
@@ -53,6 +54,32 @@ class $ThemeData with ThemeExtensions {
         color: color.border.subtle,
         space: dimensions.layout.hairline,
         thickness: dimensions.border.xs,
+      ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        foregroundColor: color.text.onPrimary,
+        extendedTextStyle: textStyle.action.button,
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: color.background.inverse,
+        contentTextStyle: textStyle.body.regular.copyWith(
+          color: color.text.onInverse,
+        ),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: color.background.surface,
+        surfaceTintColor: Colors.transparent,
+        showDragHandle: true,
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: color.background.surface,
+        surfaceTintColor: Colors.transparent,
+        titleTextStyle: textStyle.heading.level2.copyWith(
+          color: color.text.strong,
+        ),
+        contentTextStyle: textStyle.body.regular.copyWith(
+          color: color.text.defaultValue,
+        ),
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
         color: color.primary.strong,

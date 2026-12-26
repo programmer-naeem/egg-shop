@@ -9,7 +9,6 @@ abstract final class _DimensionPrimitive {
   static const double v1_5 = 1.5;
   static const double v2 = 2;
   static const double v4 = 4;
-  static const double v6 = 6;
   static const double v8 = 8;
   static const double v12 = 12;
   static const double v16 = 16;
@@ -17,12 +16,11 @@ abstract final class _DimensionPrimitive {
   static const double v24 = 24;
   static const double v32 = 32;
   static const double v44 = 44;
-  static const double v48 = 48;
-  static const double v66 = 66;
+  static const double v56 = 56;
   static const double v80 = 80;
   static const double v100 = 100;
-  static const double v200 = 200;
   static const double v390 = 390;
+  static const double v560 = 560;
   static const double v768 = 768;
   static const double v999 = 999;
   static const double v1440 = 1440;

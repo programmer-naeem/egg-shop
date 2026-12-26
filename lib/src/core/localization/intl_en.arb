@@ -1,64 +1,212 @@
 {
     "english": "English",
     "bangla": "বাংলা",
-    "arabic": "العربية",
+    "appTitle": "Egg Accounts",
     "home": "Home",
-    "profile": "Profile",
-    "login": "Login",
-    "emailRequired": "Email is required",
-    "passwordRequired": "Password is required",
-    "isRequired": "This field is required",
-    "validEmail": "Please enter valid email address",
-    "minLengthValidation": "This field must be at least {min} characters long",
-    "@minLengthValidation": {
-        "description": "Error message for minimum length validation",
+    "settings": "Settings",
+    "dukan": "Shop",
+    "farm": "Farm",
+    "dukanAdd": "New shop",
+    "farmAdd": "New farm",
+    "dukanEdit": "Edit shop",
+    "farmEdit": "Edit farm",
+    "dukanName": "Shop name",
+    "farmName": "Farm name",
+    "dukanSearch": "Find a shop",
+    "farmSearch": "Find a farm",
+    "dukanEmpty": "No shops added yet.",
+    "farmEmpty": "No farms added yet.",
+    "dukanChoose": "Which shop?",
+    "farmChoose": "Which farm?",
+    "dukanOpeningDue": "Previous due (the shop owes you)",
+    "farmOpeningDue": "Previous due (you owe the farm)",
+    "dukanTotalDue": "Shops owe us",
+    "farmTotalDue": "We owe farms",
+    "dukanDue": "Owes us",
+    "farmDue": "We owe",
+    "advance": "Advance",
+    "sellEggs": "Sell eggs",
+    "buyEggs": "Buy eggs",
+    "receivePayment": "Take payment",
+    "makePayment": "Pay",
+    "received": "Received",
+    "paidOut": "Paid",
+    "receivedNow": "How much did you receive?",
+    "paidNow": "How much did you pay?",
+    "eggHen": "Hen egg",
+    "eggDuck": "Duck egg",
+    "eggOther": "Other",
+    "eggType": "Which egg?",
+    "eggCount": "{count} pcs",
+    "@eggCount": {
         "placeholders": {
-            "min": {
-                "type": "int",
-                "example": "3"
-            }
-        }
-    },
-    "maxLengthValidation": "This field must be at most {max} characters long",
-    "@maxLengthValidation": {
-        "description": "Error message for maximum length validation",
-        "placeholders": {
-            "max": {
-                "type": "int",
-                "example": "20"
-            }
-        }
-    },
-    "logout": "Logout",
-    "getStarted": "Get Started",
-    "rememberMe": "Remember me",
-    "username": "Username",
-    "password": "Password",
-    "learnFlutterTitle": "Learn Flutter with comprehensive tutorials.",
-    "learnFlutterSubtitle": "Step-by-step guides for building Flutter apps.",
-    "learnFlutterDescription": "Get notifications for new tutorials and updates.",
-    "joinCommunityTitle": "Join the Flutter community.",
-    "joinCommunitySubtitle": "Connect with other Flutter developers.",
-    "joinCommunityDescription": "Participate in community events and discussions.",
-    "buildDeployTitle": "Build and deploy Flutter apps easily.",
-    "buildDeploySubtitle": "Access tools and resources for app development.",
-    "buildDeployDescription": "Deploy your apps to multiple platforms with ease.",
-    "passwordMinLengthValidation": "Password must be at least {minLength} characters",
-    "@passwordMinLengthValidation": {
-        "description": "Error message for password minimum length validation",
-        "placeholders": {
-            "minLength": {
+            "count": {
                 "type": "String"
             }
         }
     },
-    "passwordNumberValidation": "Password must contain at least one number",
-    "passwordLowerCaseValidation": "Password must contain at least one lowercase letter",
-    "passwordUpperCaseValidation": "Password must contain at least one uppercase letter",
-    "passwordSpecialCharValidation": "Password must contain at least one special character",
-    "passwordMismatchValidation": "Passwords do not match",
+    "quantity": "How many eggs?",
+    "unitPrice": "Price of one",
+    "totalPrice": "Total price",
+    "tradeSummary": "{egg} · {count} × {price}",
+    "@tradeSummary": {
+        "placeholders": {
+            "egg": {
+                "type": "String"
+            },
+            "count": {
+                "type": "String"
+            },
+            "price": {
+                "type": "String"
+            }
+        }
+    },
+    "messageTrade": "{egg}: {count} × {price} = {total}",
+    "@messageTrade": {
+        "placeholders": {
+            "egg": {
+                "type": "String"
+            },
+            "count": {
+                "type": "String"
+            },
+            "price": {
+                "type": "String"
+            },
+            "total": {
+                "type": "String"
+            }
+        }
+    },
+    "labelledAmount": "{label} {amount}",
+    "@labelledAmount": {
+        "placeholders": {
+            "label": {
+                "type": "String"
+            },
+            "amount": {
+                "type": "String"
+            }
+        }
+    },
+    "shortcutAmount": "{label} ({amount})",
+    "@shortcutAmount": {
+        "placeholders": {
+            "label": {
+                "type": "String"
+            },
+            "amount": {
+                "type": "String"
+            }
+        }
+    },
+    "date": "Date",
+    "todayDate": "Today, {date}",
+    "@todayDate": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "todayTitle": "Today",
+    "todayEmpty": "Nothing written down today yet.",
+    "allEntries": "All entries",
+    "noEntries": "No entries yet.",
+    "openingDue": "Opening due",
+    "previousDue": "Previous due",
+    "dueAfterEntry": "Due",
+    "dueAfterDay": "Due at the end of that day",
+    "dueNow": "Total due now",
+    "dueWillBe": "Total due will be",
+    "advanceWillBe": "Advance will be",
+    "wholeDue": "The whole due",
+    "wholeAmount": "The full price",
+    "statementTitle": "Statement",
+    "saved": "Saved",
+    "sendOnWhatsApp": "Send on WhatsApp",
+    "sendDue": "Send the due",
+    "call": "Call",
+    "more": "More",
+    "save": "Save",
+    "done": "Done",
+    "edit": "Edit",
+    "delete": "Delete",
+    "no": "No",
+    "cancel": "Cancel",
+    "deletePartyTitle": "Delete “{name}”?",
+    "@deletePartyTitle": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "deletePartyMessage": "All its entries and its due will go too.",
+    "deleteEntryTitle": "Delete this entry?",
+    "deleteEntryMessage": "The due will be worked out again without it.",
+    "whatsAppNumber": "WhatsApp number",
+    "phoneHint": "01712345678",
+    "noteOrLocation": "Address or note",
+    "takaPrefix": "৳ ",
+    "searchEmpty": "Nothing found with that name.",
+    "isRequired": "This is needed",
+    "amountInvalid": "This is not an amount",
+    "amountZero": "Write more than zero",
+    "eggCountInvalid": "Write how many eggs",
+    "phoneInvalid": "This is not a phone number",
+    "backupReminder": "Your new entries have no backup. Tap here to keep them safe.",
+    "driveTitle": "Google Drive backup",
+    "driveExplanation": "Turn it on once. After that your accounts go to Drive by themselves when there is internet.",
+    "driveUnsupported": "Google Drive works on Android phones only. Use the backup file below here.",
+    "driveSyncNow": "Sync now",
+    "driveLastSynced": "Last synced: {time}",
+    "@driveLastSynced": {
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "driveUpToDate": "Everything is in Drive",
+    "driveHasChanges": "New entries are not in Drive yet",
+    "driveDisconnect": "Turn off Drive",
+    "driveSynced": "Everything is in Drive",
+    "driveDisconnected": "Drive is turned off",
+    "driveNoAccess": "Google Drive did not give permission. Try again.",
+    "backupFileTitle": "Backup file",
+    "backupFileExplanation": "Keep a file of all your accounts on the phone, or send it somewhere.",
+    "backupFileLast": "Last file: {time}",
+    "@backupFileLast": {
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "backupFileSave": "Save",
+    "backupFileShare": "Share",
+    "backupFileReady": "The backup file is ready",
+    "importFile": "Bring in a backup file",
+    "importExplanation": "Nothing on this phone is lost. Where both have the same entry, the newer one stays.",
+    "importDone": "Brought in {parties} names and {entries} entries",
+    "@importDone": {
+        "placeholders": {
+            "parties": {
+                "type": "String"
+            },
+            "entries": {
+                "type": "String"
+            }
+        }
+    },
+    "importWrongFile": "This is not a backup file of this app",
+    "shopName": "Your shop’s name",
+    "shopNameExplanation": "Shown on top of the WhatsApp messages.",
+    "language": "Language",
     "goHome": "Go home",
-    "noRouteFor": "No route found for '{uri}'",
+    "noRouteFor": "No page found for ’{uri}’",
     "@noRouteFor": {
         "placeholders": {
             "uri": {
@@ -66,16 +214,13 @@
             }
         }
     },
-    "failureUnauthenticated": "Your session has expired. Please sign in again.",
-    "failurePermissionDenied": "You do not have permission to perform this action.",
-    "failureUnreachable": "Cannot reach the server. Please check your connection.",
-    "failureInvalidInput": "The submitted data is invalid.",
-    "failureNotFound": "The requested resource could not be found.",
-    "failureConflict": "This request conflicts with the current state.",
-    "failureCancelled": "The operation was cancelled.",
-    "failureUnexpected": "Something went wrong.",
-    "retry": "Try again",
-    "signInAgain": "Sign in again",
-    "appTitle": "Flutter Template",
-    "somethingWentWrong": "Something went wrong."
+    "failureUnauthenticated": "Permission was not given. Try again.",
+    "failurePermissionDenied": "You do not have permission to do this.",
+    "failureUnreachable": "Cannot reach the internet. Try again later.",
+    "failureInvalidInput": "Something is not right. Check it again.",
+    "failureNotFound": "This could not be found.",
+    "failureConflict": "This cannot be done right now.",
+    "failureCancelled": "Cancelled.",
+    "failureUnexpected": "Something went wrong. Try again.",
+    "retry": "Try again"
 }

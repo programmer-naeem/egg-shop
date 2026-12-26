@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Google Drive backup. Everything else works without a connection. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <application
-        android:label="flutter_template"
+        android:label="ডিমের হিসাব"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

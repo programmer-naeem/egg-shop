@@ -1,6 +1,6 @@
 # Engineering guide
 
-The rules for this template live in the
+The rules for this app, and the template it came from, live in the
 [Flutter Engineering Guide](https://github.com/momshaddinury/flutter-engineering-guide),
 a separate repository. This template is the guide's reference app: it aims to
 follow the rules, and the guide's own lints,

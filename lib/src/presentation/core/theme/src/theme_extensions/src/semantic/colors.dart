@@ -16,11 +16,15 @@ class ColorExtension extends ThemeExtension<ColorExtension> {
         strong: _Brand.s600,
         tint: _Brand.s50,
       ),
+      dukan = const ColorTone._(strong: _Brand.s600, tint: _Brand.s50),
+      farm = const ColorTone._(strong: _Shell.s600, tint: _Shell.s50),
+      whatsApp = const ColorTone._(strong: _WhatsApp.s600, tint: _WhatsApp.s50),
+      egg = const ColorEgg._(),
       text = const ColorText._(
         onPrimary: _Neutral.s0,
         defaultValue: _Neutral.s800,
         strong: _Neutral.s900,
-        muted: _Neutral.s500,
+        muted: _Neutral.s600,
         onInverse: _Neutral.s0,
         onInverseMuted: _Neutral.s300,
       ),
@@ -35,28 +39,35 @@ class ColorExtension extends ThemeExtension<ColorExtension> {
         inverse: _Neutral.s900,
       ),
       status = const ColorStatus._(
-        success: _Green.s500,
+        success: _Green.s600,
         successTint: _Green.s50,
-        warning: _Amber.s500,
+        warning: _Amber.s700,
         warningTint: _Amber.s50,
-        danger: _Red.s500,
+        danger: _Red.s600,
         dangerTint: _Red.s50,
-        information: _Blue.s500,
+        information: _Blue.s600,
         informationTint: _Blue.s50,
       );
 
   const ColorExtension.dark()
     : brightness = Brightness.dark,
       primary = const ColorPrimary._(
-        defaultValue: _Brand.s500,
-        strong: _Brand.s400,
+        defaultValue: _Brand.s300,
+        strong: _Brand.s300,
         tint: _Brand.s900,
       ),
+      dukan = const ColorTone._(strong: _Brand.s300, tint: _Brand.s900),
+      farm = const ColorTone._(strong: _Shell.s300, tint: _Shell.s900),
+      whatsApp = const ColorTone._(
+        strong: _WhatsApp.s300,
+        tint: _WhatsApp.s900,
+      ),
+      egg = const ColorEgg._(),
       text = const ColorText._(
-        onPrimary: _Neutral.s0,
+        onPrimary: _Neutral.s950,
         defaultValue: _Neutral.s200,
         strong: _Neutral.s100,
-        muted: _Neutral.s500,
+        muted: _Neutral.s400,
         onInverse: _Neutral.s900,
         onInverseMuted: _Neutral.s700,
       ),
@@ -71,19 +82,23 @@ class ColorExtension extends ThemeExtension<ColorExtension> {
         inverse: _Neutral.s100,
       ),
       status = const ColorStatus._(
-        success: _Green.s500,
+        success: _Green.s300,
         successTint: _Green.s900,
-        warning: _Amber.s500,
+        warning: _Amber.s300,
         warningTint: _Amber.s900,
-        danger: _Red.s500,
+        danger: _Red.s300,
         dangerTint: _Red.s900,
-        information: _Blue.s500,
+        information: _Blue.s300,
         informationTint: _Blue.s900,
       );
 
   const ColorExtension._({
     required this.brightness,
     required this.primary,
+    required this.dukan,
+    required this.farm,
+    required this.whatsApp,
+    required this.egg,
     required this.text,
     required this.border,
     required this.background,
@@ -95,6 +110,13 @@ class ColorExtension extends ThemeExtension<ColorExtension> {
   final Brightness brightness;
 
   final ColorPrimary primary;
+
+  /// The two sides of the business each keep one colour on every screen,
+  /// so a user who reads slowly still sees which side they are on.
+  final ColorTone dukan;
+  final ColorTone farm;
+  final ColorTone whatsApp;
+  final ColorEgg egg;
   final ColorText text;
   final ColorBorder border;
   final ColorBackground background;
@@ -103,6 +125,9 @@ class ColorExtension extends ThemeExtension<ColorExtension> {
   @override
   ColorExtension copyWith({
     ColorPrimary? primary,
+    ColorTone? dukan,
+    ColorTone? farm,
+    ColorTone? whatsApp,
     ColorText? text,
     ColorBorder? border,
     ColorBackground? background,
@@ -111,6 +136,10 @@ class ColorExtension extends ThemeExtension<ColorExtension> {
     return ColorExtension._(
       brightness: brightness,
       primary: primary ?? this.primary,
+      dukan: dukan ?? this.dukan,
+      farm: farm ?? this.farm,
+      whatsApp: whatsApp ?? this.whatsApp,
+      egg: egg,
       text: text ?? this.text,
       border: border ?? this.border,
       background: background ?? this.background,
@@ -127,6 +156,10 @@ class ColorExtension extends ThemeExtension<ColorExtension> {
     return ColorExtension._(
       brightness: t < 0.5 ? brightness : other.brightness,
       primary: ColorPrimary._lerp(primary, other.primary, t),
+      dukan: ColorTone._lerp(dukan, other.dukan, t),
+      farm: ColorTone._lerp(farm, other.farm, t),
+      whatsApp: ColorTone._lerp(whatsApp, other.whatsApp, t),
+      egg: egg,
       text: ColorText._lerp(text, other.text, t),
       border: ColorBorder._lerp(border, other.border, t),
       background: ColorBackground._lerp(background, other.background, t),
@@ -159,6 +192,33 @@ final class ColorPrimary {
       tint: Color.lerp(a.tint, b.tint, t)!,
     );
   }
+}
+
+/// One side of the business: [strong] for fills and text, [tint] for the
+/// surface behind it.
+final class ColorTone {
+  const ColorTone._({required this.strong, required this.tint});
+
+  final Color strong;
+  final Color tint;
+
+  static ColorTone _lerp(ColorTone a, ColorTone b, double t) {
+    return ColorTone._(
+      strong: Color.lerp(a.strong, b.strong, t)!,
+      tint: Color.lerp(a.tint, b.tint, t)!,
+    );
+  }
+}
+
+/// The painted eggs. An egg looks the same in the dark.
+final class ColorEgg {
+  const ColorEgg._();
+
+  final Color hen = _Egg.hen;
+  final Color duck = _Egg.duck;
+  final Color other = _Egg.other;
+  final Color yolk = _Egg.yolk;
+  final Color speckle = _Egg.speckle;
 }
 
 final class ColorText {

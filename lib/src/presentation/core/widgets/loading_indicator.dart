@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/theme.dart';
 
+/// The spinner inside a button. It takes the button's text colour.
 class LoadingIndicator extends StatelessWidget {
   const LoadingIndicator({super.key});
 
@@ -11,9 +12,7 @@ class LoadingIndicator extends StatelessWidget {
       width: context.dimensions.size.iconLarge,
       height: context.dimensions.size.iconLarge,
       child: CircularProgressIndicator(
-        valueColor: AlwaysStoppedAnimation<Color>(
-          context.color.text.onPrimary.withValues(alpha: 0.75),
-        ),
+        color: DefaultTextStyle.of(context).style.color,
       ),
     );
   }

@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
+import 'package:dart_mappable/dart_mappable.dart' show MapperException;
 
+import '../services/google/google_auth_service.dart';
 import '../services/network/config/server_error_parser.dart';
 import '../services/network/exceptions.dart';
 import 'infra_failure.dart';
@@ -29,6 +31,12 @@ extension ExceptionClassifier on Object {
         cause: self,
         stackTrace: trace,
       ),
+      MapperException() => .parsing(cause: self, stackTrace: trace),
+      GoogleAccessException(isCancelled: true) => .cancelled(
+        cause: self,
+        stackTrace: trace,
+      ),
+      GoogleAccessException() => .unauthorized(cause: self, stackTrace: trace),
       Error() => .defect(
         message: self.toString(),
         cause: self,

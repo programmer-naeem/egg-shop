@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:flutter_template/src/data/services/network/rest_client.dart';
+import 'package:egg_shop/src/data/services/network/rest_client.dart';
 import 'package:retrofit/retrofit.dart';
 
 /// A [RestClient] that answers from memory. Each endpoint returns its

@@ -55,3 +55,12 @@ NetworkStack networkStack(Ref ref) {
 
 @Riverpod(keepAlive: true)
 TokenManager tokenManager(Ref ref) => ref.watch(networkStackProvider).tokens;
+
+/// The clock. Tests override it to stand on a fixed day.
+@Riverpod(keepAlive: true)
+DateTime Function() clock(Ref ref) => DateTime.now;
+
+/// Makes the id of a new record: random, so records made on two phones
+/// never clash when their books are merged.
+@Riverpod(keepAlive: true)
+String Function() idGenerator(Ref ref) => const Uuid().v4;

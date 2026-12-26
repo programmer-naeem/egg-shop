@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
-import 'package:flutter_template/src/data/services/network/auth/token_manager.dart';
-import 'package:flutter_template/src/data/services/network/auth/token_store.dart';
-import 'package:flutter_template/src/data/services/network/request_auth.dart';
-import 'package:flutter_template/src/data/services/network/transport/interceptors/auth_header_interceptor.dart';
-import 'package:flutter_template/src/data/services/network/transport/interceptors/refresh_retry_interceptor.dart';
+import 'package:egg_shop/src/data/services/network/auth/token_manager.dart';
+import 'package:egg_shop/src/data/services/network/auth/token_store.dart';
+import 'package:egg_shop/src/data/services/network/request_auth.dart';
+import 'package:egg_shop/src/data/services/network/transport/interceptors/auth_header_interceptor.dart';
+import 'package:egg_shop/src/data/services/network/transport/interceptors/refresh_retry_interceptor.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http_mock_adapter/http_mock_adapter.dart';
 

@@ -2,13 +2,10 @@ part of '../text_style.dart';
 
 /// The raw type scale: the only family, weights and sizes the app sets.
 ///
-/// This is the second file a project edits at kickoff, after the palette.
-/// The template ships no font, so [family] is null and text renders in the
-/// platform default. To brand the type: add the font files under `assets/`,
-/// declare them in `pubspec.yaml`, and name the family here — every style
-/// picks it up.
+/// Hind Siliguri is drawn for Bangla and carries Latin and the taka sign,
+/// so words and amounts share one look on every phone.
 abstract final class _TextStylePrimitive {
-  static const String? family = null;
+  static const String family = 'HindSiliguri';
 
   static const FontWeight regular = FontWeight.w400;
   static const FontWeight medium = FontWeight.w500;

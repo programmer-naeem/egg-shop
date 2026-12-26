@@ -1,5 +1,5 @@
-name: flutter_template
-description: "A new Flutter project."
+name: egg_shop
+description: "Offline account book for a wholesale egg shop."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -57,6 +57,14 @@ dependencies:
   intl: ^0.20.2
   flutter_localizations:
     sdk: flutter
+  drift: ^2.36.0
+  drift_flutter: ^0.3.1
+  uuid: ^4.7.0
+  url_launcher: ^6.3.3
+  share_plus: ^13.3.1
+  file_picker: ^13.6.3
+  google_sign_in: ^7.2.0
+  path_provider: ^2.1.7
 
 dev_dependencies:
   flutter_test:
@@ -76,6 +84,7 @@ dev_dependencies:
   freezed: ^4.0.0-dev.3
   # Testing
   http_mock_adapter: ^0.6.1
+  drift_dev: ^2.36.0
 
 flutter:
   uses-material-design: true
@@ -84,6 +93,17 @@ flutter:
   assets:
     - assets/images/
     - assets/icons/
+
+  fonts:
+    - family: HindSiliguri
+      fonts:
+        - asset: assets/fonts/HindSiliguri-Regular.ttf
+        - asset: assets/fonts/HindSiliguri-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/HindSiliguri-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/HindSiliguri-Bold.ttf
+          weight: 700
 
 
 flutter_gen:
